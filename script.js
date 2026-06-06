@@ -383,15 +383,15 @@ function bindEvents() {
   document.getElementById('overlay').addEventListener('click', closeSidebar);
 
   // Period buttons (dashboard)
-  document.querySelectorAll('.period-filter-bar:first-of-type .period-btn').forEach(btn => {
-    if (!btn.dataset.target) {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.period-filter-bar:first-of-type .period-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        dashPeriod = btn.dataset.period;
-        renderDashboard();
-      });
-    }
+  // Dùng selector theo ID trang để các nút Tháng/Tuần/Quý/Năm/Tất cả luôn hoạt động,
+  // kể cả khi thêm/bớt các khối giao diện khác phía trên Dashboard.
+  document.querySelectorAll('#page-dashboard .period-btn:not([data-target])').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#page-dashboard .period-btn:not([data-target])').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      dashPeriod = btn.dataset.period || 'month';
+      renderDashboard();
+    });
   });
 
   // Period buttons (reports)
